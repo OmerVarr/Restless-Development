@@ -119,6 +119,14 @@ module.exports = {
         .setColor(0xE74C3C);
     }
 
+    // Kanal tipi kontrolü - sadece mesaj gönderilebilen kanallar
+    const { ChannelType } = require('discord.js');
+    if (![ChannelType.GuildText, ChannelType.GuildAnnouncement].includes(channel.type)) {
+      return interaction.reply({
+        content: `❌ **${channel}** bir metin veya duyuru kanalı değil. Lütfen geçerli bir kanal seçin.`,
+        ephemeral: true,
+      });
+    }
 
     try {
       // Botun o kanaldaki izinlerini kontrol et
@@ -142,7 +150,10 @@ module.exports = {
       await interaction.reply({ content: `✅ **${template}** şablonu ${channel} kanalına başarıyla gönderildi.`, ephemeral: true });
     } catch (error) {
       console.error(error);
-      await interaction.reply({ content: '❌ Şablon gönderilirken beklenmeyen bir hata oluştu.', ephemeral: true });
+      await interaction.reply({
+        content: `❌ Şablon gönderilemedi.\n\`\`\`${error.message}\`\`\``,
+        ephemeral: true,
+      });
     }
   },
 };
