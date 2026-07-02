@@ -1,0 +1,11 @@
+const mongoose = require('mongoose');
+
+const GuildConfigSchema = new mongoose.Schema({
+  guildId: { type: String, required: true, unique: true },
+  welcomeChannelId: { type: String, default: null },
+  logCategoryId: { type: String, default: null },
+  logChannelId: { type: String, default: null },
+  logRoleId: { type: String, default: null }
+});
+
+module.exports = mongoose.model('GuildConfig', GuildConfigSchema);
