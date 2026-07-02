@@ -3,22 +3,28 @@ module.exports = {
   async execute(interaction, client) {
     // 1. Slash Commands
     if (interaction.isChatInputCommand()) {
+      console.log(`[CMD] Received command: /${interaction.commandName} from ${interaction.user.tag}`);
       const command = client.commands.get(interaction.commandName);
       if (!command) {
-        console.error(`No command matching ${interaction.commandName} was found.`);
+        console.error(`[CMD] No command matching ${interaction.commandName} was found in client.commands.`);
+        console.error(`[CMD] Available commands: ${[...client.commands.keys()].join(', ')}`);
         return;
       }
 
       try {
         await command.execute(interaction);
       } catch (error) {
-        console.error(`Error executing ${interaction.commandName}`);
+        console.error(`[CMD] Error executing ${interaction.commandName}:`);
         console.error(error);
-        const reply = { content: 'Bu komut çalıştırılırken bir hata oluştu!', ephemeral: true };
-        if (interaction.replied || interaction.deferred) {
-          await interaction.followUp(reply);
-        } else {
-          await interaction.reply(reply);
+        try {
+          const reply = { content: 'Bu komut çalıştırılırken bir hata oluştu!', ephemeral: true };
+          if (interaction.replied || interaction.deferred) {
+            await interaction.followUp(reply);
+          } else {
+            await interaction.reply(reply);
+          }
+        } catch (replyError) {
+          console.error('[CMD] Failed to send error reply:', replyError);
         }
       }
     }
