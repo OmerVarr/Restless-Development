@@ -6,6 +6,18 @@ module.exports = {
   async execute(member) {
     try {
       const config = await GuildConfig.findOne({ guildId: member.guild.id });
+
+      // --- Otomatik Rol ---
+      if (config?.autoRoleId) {
+        const role = member.guild.roles.cache.get(config.autoRoleId);
+        if (role) {
+          await member.roles.add(role).catch(err =>
+            console.error(`autoRole verilemedi (${member.user.tag}):`, err)
+          );
+        }
+      }
+
+      // --- Hoş Geldin Mesajı ---
       if (!config || !config.welcomeChannelId) return;
 
       const channel = member.guild.channels.cache.get(config.welcomeChannelId);

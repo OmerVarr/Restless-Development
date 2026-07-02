@@ -5,7 +5,8 @@ const GuildConfigSchema = new mongoose.Schema({
   welcomeChannelId: { type: String, default: null },
   logCategoryId: { type: String, default: null },
   logChannelId: { type: String, default: null },
-  logRoleId: { type: String, default: null }
+  logRoleId: { type: String, default: null },
+  autoRoleId: { type: String, default: null }
 });
 
 module.exports = mongoose.model('GuildConfig', GuildConfigSchema);
