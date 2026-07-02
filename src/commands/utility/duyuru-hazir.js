@@ -37,7 +37,7 @@ module.exports = {
           '**🏢 ┃ 𝐇𝐚𝐤𝐤ı𝐦ı𝐳𝐝𝐚**\n' +
           '🌐 ┃ Restless Development, FiveM toplulukları ve sunucu yönetimleri için optimize edilmiş, yüksek performanslı ve güvenilir Discord bot altyapıları geliştiren bağımsız bir yazılım projesidir.\n\n' +
           '🛡️ ┃ **Güven ve Şeffaflık:** Topluluklardaki güvenlik endişelerini gidermek adına sistemlerimizi tamamen açık kaynak kodlu olarak geliştirmekteyiz. Kodlarımızı inceleyebilir, sunucunuza kurarken aklınızda hiçbir soru işareti kalmamasını sağlayabilirsiniz.\n\n' +
-          '👑 ┃ **Kurucu:** [Buraya Kendi Discord Etiketini @ Kullanarak Atabilirsin]\n\n' +
+          '👑 ┃ **Kurucu:** @restless\n\n' +
           '**❓ ┃ 𝐒ı𝐤𝐜̧𝐚 𝐒𝐨𝐫𝐮𝐥𝐚𝐧 𝐒𝐨𝐫𝐮𝐥𝐚𝐫 (𝐅𝐀𝐐)**\n' +
           '📌 ┃ **Satışlar ve Lisanslama Nasıl Yapılıyor?**\n' +
           'Geliştirdiğimiz profesyonel sistemler, sunucunuza özel whitelist (beyaz liste) abonelik modeli ile lisanslanır. Ödemelerinizi güvenli adımlar üzerinden tamamlayarak aylık aboneliğinizi başlatabilirsiniz.\n\n' +
