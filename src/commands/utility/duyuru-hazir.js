@@ -117,6 +117,8 @@ module.exports = {
           '🛠️ Restless Development ekibi olarak adil, profesyonel ve güvenli bir ortam sunmak en büyük önceliğimizdir. İyi sohbetler ve keyifli geliştirmeler dileriz!'
         )
         .setColor(0xE74C3C);
+    } else {
+      return interaction.reply({ content: '❌ Geçersiz şablon seçildi.', ephemeral: true });
     }
 
     // Kanal tipi kontrolü - sadece mesaj gönderilebilen kanallar
