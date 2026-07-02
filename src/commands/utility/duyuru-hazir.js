@@ -32,14 +32,27 @@ module.exports = {
 
     if (template === 'kurallar') {
       embed
-        .setTitle('📜 Sunucu Kuralları / Server Rules')
+        .setTitle('📜 ┃ 𝐑𝐄𝐒𝐓𝐋𝐄𝐒𝐒 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐌𝐄𝐍𝐓 | 𝐆𝐄𝐍𝐄𝐑𝐀𝐋 𝐑𝐔𝐋𝐄𝐒')
         .setDescription(
-          '**1.** Sunucu içerisinde diğer üyelere karşı saygılı olun. Hakaret, küfür ve argo kullanımı yasaktır.\n' +
-          '**2.** Spam, flood ve gereksiz etiketleme yapmaktan kaçının.\n' +
-          '**3.** Reklam yapmak (DM dahil) kesinlikle yasaktır ve kalıcı yasaklanma sebebidir.\n' +
-          '**4.** Din, dil, ırk, mezhep ve siyaset konularında tartışma yaratmak yasaktır.\n' +
-          '**5.** NSFW, cinsel içerik veya yasa dışı paylaşımlar yapmak kesinlikle yasaktır.\n\n' +
-          '*Lütfen sunucu huzurunu bozacak davranışlardan kaçının. Kurallara uymayanları yetkililere bildirebilirsiniz.*'
+          'Restless Development topluluğuna hoş geldiniz! Aşağıda yer alan kurallar, sunucumuzun düzenli, güvenli ve saygılı bir yazılım/geliştirici ortamı olarak kalması için geçerlidir. Sunucuya katılan tüm üyelerin bu kurallara uyması zorunludur.\n\n' +
+          '**𝟏 ┃ 𝐒𝐚𝐲𝐠ı 𝐯𝐞 𝐔𝐬𝐥𝐮𝐩**\n' +
+          '💬 ┃ Tüm üyelere karşı nazik, anlayışlı ve profesyonel olun. Küfür, hakaret, kışkırtma, nefret söylemi ve her türlü ayrımcılık kesinlikle yasaktır.\n\n' +
+          '**𝟐 ┃ 𝐑𝐞𝐤𝐥𝐚𝐦 𝐯𝐞 𝐓𝐚𝐧ı𝐭ı𝐦**\n' +
+          '🚫 ┃ Sunucu içi kanallarda veya üyelerin özel mesajları (DM) üzerinden başka sunucu, platform, web sitesi ya da servislerin reklamını yapmak yasaktır.\n\n' +
+          '**𝟑 ┃ 𝐒𝐩𝐚𝐦, 𝐅𝐥𝐨𝐨𝐝 𝐯𝐞 𝐄𝐭𝐢𝐤𝐞𝐭𝐥𝐞𝐦𝐞**\n' +
+          '🛑 ┃ Sohbet kanallarında sürekli aynı mesajı atmak, harf/emoji uzatmak ve gereksiz yere Admin, Manager veya Developer rollerini etiketlemek yasaktır. Destek için sadece ilgili yetkilileri bilgilendirin.\n\n' +
+          '**𝟒 ┃ 𝐃𝐨𝐠̆𝐫𝐮 𝐊𝐚𝐧𝐚𝐥 𝐊𝐮𝐥𝐥𝐚𝐧ı𝐦ı**\n' +
+          '📍 ┃ Her kanalı yalnızca amacına uygun şekilde kullanın. Bot komutlarını sohbet kanallarında kullanmak yerine sadece 🤖┃ BOT-COMMANDS kanalını tercih edin.\n\n' +
+          '**𝟓 ┃ 𝐓𝐢𝐜𝐚𝐫𝐞𝐭 𝐯𝐞 𝐒𝐚𝐭ı𝐬̧ 𝐏𝐨𝐥𝐢𝐭𝐢𝐤𝐚𝐬ı**\n' +
+          '💼 ┃ Sunucu içerisinde yalnızca Restless Development tarafından onaylanmış ve doğrulanmış hizmetlerin satışı yapılabilir. Üyeler arası izinsiz ticaret, takas veya reklam yasaktır.\n\n' +
+          '**𝟔 ┃ 𝐆𝐮̈𝐯𝐞𝐧𝐥𝐢𝐤 𝐯𝐞 𝐆𝐢𝐳𝐥𝐢𝐥𝐢𝐤**\n' +
+          '🔐 ┃ Hiçbir üyenin kişisel verisini (isim, IP, konum vb.) paylaşmayın. Kendi güvenliğiniz için bot tokenı, şifre veya hassas kod bloklarınızı yetkililer dahil kimseyle açık kanallarda paylaşmayınız.\n\n' +
+          '**𝟕 ┃ 𝐃𝐞𝐬𝐭𝐞𝐤 𝐓𝐚𝐥𝐞𝐩𝐥𝐞𝐫𝐢**\n' +
+          '🎫 ┃ Teknik bir sorun yaşadığınızda veya hizmet almak istediğinizde lütfen 🎫┃ TICKETS kanalını kullanarak talep açın. Yetkililerimiz en kısa sürede dönüş sağlayacaktır.\n\n' +
+          '**𝟖 ┃ 𝐊𝐮𝐫𝐚𝐥 𝐆𝐮̈𝐧𝐜𝐞𝐥𝐥𝐞𝐦𝐞𝐥𝐞𝐫𝐢**\n' +
+          '✍️ ┃ Yönetim, kuralları önceden haber vermeksizin değiştirme hakkını saklı tutar. Sunucuda aktif olan herkes güncel kuralları takip etmekle yükümlüdür.\n\n' +
+          '⚠️ ┃ **𝐎̈𝐧𝐞𝐦𝐥𝐢 𝐔𝐲𝐚𝐫ı:** Kuralları ihlal eden kullanıcılar, ihlalin boyutuna göre uyarı almaksızın susturulabilir (mute), sunucudan uzaklaştırılabilir (kick) veya tamamen engellenebilir (ban).\n\n' +
+          '🛠️ Restless Development ekibi olarak adil, profesyonel ve güvenli bir ortam sunmak en büyük önceliğimizdir. İyi sohbetler ve keyifli geliştirmeler dileriz!'
         )
         .setColor(0xE74C3C);
     } 
@@ -71,13 +84,28 @@ module.exports = {
     } 
     else if (template === 'terms') {
       embed
-        .setTitle('📝 Kullanım Şartları / Terms & Services')
+        .setTitle('⚖️ ┃ 𝐑𝐄𝐒𝐓𝐋𝐄𝐒𝐒 𝐃𝐄𝐕𝐄𝐋𝐎𝐏𝐌𝐄𝐍𝐓 | 𝐓𝐄𝐑𝐌𝐒 𝐎𝐅 𝐒𝐄𝐑𝐕𝐈𝐂𝐄')
         .setDescription(
-          'Restless Development hizmetlerinden yararlanan tüm kullanıcılar aşağıdaki şartları kabul etmiş sayılır:\n\n' +
-          '**1. İade Politikası:** Dijital ürün ve hizmetlerimizde, teslimat yapıldıktan sonra iade yapılmamaktadır.\n' +
-          '**2. Kullanım Hakları:** Satın alınan yazılım ve botlar sadece satın alan sunucuda/kişide geçerlidir, üçüncü şahıslarla paylaşılamaz veya satılamaz.\n' +
-          '**3. Güncelleme Desteği:** Teslim edilen ürünlerin hata/bug düzeltmeleri ücretsiz yapılır ancak yeni özellik talepleri ek ücrete tabidir.\n' +
-          '**4. Kötüye Kullanım:** Hizmetlerimizin veya botlarımızın Discord kurallarına aykırı şekilde kullanılması durumunda lisans iptal edilebilir.'
+          'Merhaba 👋\n' +
+          'Aşağıda yer alan hizmet koşulları, Restless Development tarafından sunulan bot servislerinden yararlanan tüm kullanıcılar ve sunucular için geçerlidir. Sunulan bot hizmetini satın almanız veya sunucunuzda aktif etmeniz, bu koşulları tamamen kabul ettiğiniz anlamına gelir.\n\n' +
+          '**𝟏 ┃ 𝐆𝐞𝐧𝐞𝐥 𝐇𝐢𝐳𝐦𝐞𝐭 𝐯𝐞 𝐋𝐢𝐬𝐚𝐧𝐬𝐥𝐚𝐦𝐚**\n' +
+          '📅 ┃ **Abonelik Süresi:** Satın alınan bot hizmeti, teslimat tarihinden itibaren 30 gün boyunca geçerlidir.\n' +
+          '💳 ┃ **Ödeme Döngüsü:** Hizmet bedelleri aylık (30 günde bir) olarak tahsil edilir.\n' +
+          '⏳ ┃ **Esnek Ödeme Süresi:** Süresi biten servisler için +3 gün ek ödeme süresi tanınır. 33. günün sonunda ödeme yapılmaması durumunda bot deaktif edilir.\n' +
+          '🏠 ┃ **Sunucu Lisansı:** Belirlenen fiyatlar yalnızca tek bir Discord sunucusu için geçerlidir. Birden fazla sunucu için yapılan alımlarda özel indirimler uygulanır.\n\n' +
+          '**𝟐 ┃ 𝐎̈𝐳𝐞𝐥 𝐆𝐞𝐥𝐢𝐬̧𝐭𝐢𝐫𝐦𝐞 𝐯𝐞 𝐄𝐤𝐬𝐭𝐫𝐚𝐥𝐚𝐫**\n' +
+          '⚙️ ┃ **Standart Teslimat:** Botlar, ilgili paketin temel ve optimize edilmiş özellikleri ile anahtar teslim sunulur.\n' +
+          '✨ ┃ **Özel Talepler:** Standart paket dışındaki ekstra komut, buton, entegrasyon veya özel tasarım istekleri, tek seferlik ek ücretlendirmeye tabidir.\n\n' +
+          '**𝟑 ┃ 𝐊𝐮𝐥𝐥𝐚𝐧ı𝐜ı 𝐒𝐨𝐫𝐮𝐦𝐥𝐮𝐥𝐮𝐤𝐥𝐚𝐫ı**\n' +
+          '📌 ┃ **Yasal Uyumluluk:** Kullanıcı, botu yasalara ve Discord Topluluk Kurallarına uygun şekilde kullanmakla yükümlüdür.\n' +
+          '🛡️ ┃ **Güvenlik:** Botun kötüye kullanımı veya kullanıcı kaynaklı oluşabilecek güvenlik zafiyetlerinde (token sızdırılması vb.) hizmet sağlayıcı sorumluluk kabul etmez.\n\n' +
+          '**𝟒 ┃ 𝐈̇𝐚𝐝𝐞 𝐯𝐞 𝐈̇𝐩𝐭𝐚𝐥 𝐒̧𝐚𝐫𝐭𝐥𝐚𝐫ı**\n' +
+          '❌ ┃ **Dijital Ürün İadesi:** Sunulan hizmet dijital altyapı ve kurulum içerdiğinden, hizmet sağlayıcı tarafından teknik bir kusur yaşanmadığı sürece iade yapılmamaktadır.\n' +
+          '⏹️ ┃ **İptal Durumu:** Abonelik yenilenmediği takdirde, hizmet süresi sonunda sistem otomatik olarak sonlandırılır.\n\n' +
+          '**𝟓 ┃ 𝐃𝐞𝐠̆𝐢𝐬̧𝐢𝐤𝐥𝐢𝐤 𝐇𝐚𝐤𝐤ı**\n' +
+          '✍️ ┃ **Güncelleme:** Restless Development, gerekli gördüğü durumlarda hizmet koşullarını revize etme hakkını saklı tutar. Güncel şartları takip etmek kullanıcının sorumluluğundadır.\n\n' +
+          '⚡ ||@everyone|| ⚡\n\n' +
+          '💎 Restless Development ile çalışan herkes, kesintisiz ve yüksek performanslı hizmetin tadını çıkarır.'
         )
         .setColor(0x9B59B6);
     }
