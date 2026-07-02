@@ -121,11 +121,28 @@ module.exports = {
 
 
     try {
+      // Botun o kanaldaki izinlerini kontrol et
+      const botMember = interaction.guild.members.me;
+      const perms = channel.permissionsFor(botMember);
+
+      if (!perms.has('SendMessages')) {
+        return interaction.reply({
+          content: `❌ Botun **${channel}** kanalında \`Send Messages\` (Mesaj Gönder) yetkisi yok.`,
+          ephemeral: true,
+        });
+      }
+      if (!perms.has('EmbedLinks')) {
+        return interaction.reply({
+          content: `❌ Botun **${channel}** kanalında \`Embed Links\` (Bağlantı Göm) yetkisi yok.`,
+          ephemeral: true,
+        });
+      }
+
       await channel.send({ embeds: [embed] });
-      await interaction.reply({ content: `✅ ${template} şablonu ${channel} kanalına başarıyla gönderildi.`, ephemeral: true });
+      await interaction.reply({ content: `✅ **${template}** şablonu ${channel} kanalına başarıyla gönderildi.`, ephemeral: true });
     } catch (error) {
       console.error(error);
-      await interaction.reply({ content: 'Şablon gönderilirken bir hata oluştu. Kanal erişim izinlerini kontrol edin.', ephemeral: true });
+      await interaction.reply({ content: '❌ Şablon gönderilirken beklenmeyen bir hata oluştu.', ephemeral: true });
     }
   },
 };
