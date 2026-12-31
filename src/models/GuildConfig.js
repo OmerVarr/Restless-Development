@@ -7,6 +7,7 @@ const GuildConfigSchema = new mongoose.Schema({
   logChannelId: { type: String, default: null }, // legacy fallback for mesaj-log
   logRoleId: { type: String, default: null },
   autoRoleId: { type: String, default: null },
+  modRoleId: { type: String, default: null },
   logs: {
     komutLog: { type: String, default: null },
     securityLog: { type: String, default: null },

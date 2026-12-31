@@ -1,4 +1,5 @@
-const { EmbedBuilder } = require('discord.js');
+const { EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+const GuildConfig = require('../models/GuildConfig');
 const { sendLog } = require('../utils/logger');
 
 module.exports = {
@@ -30,7 +31,21 @@ module.exports = {
         : null);
 
     if (requiredPerms !== null) {
-      if (!interaction.memberPermissions || !interaction.memberPermissions.has(requiredPerms)) {
+      let hasAccess = interaction.memberPermissions?.has(requiredPerms) ?? false;
+
+      // Yönetici olmayan moderasyon/sistem komutları için özel yetkili rolü (modRoleId) kontrolü
+      const isAdminOnly = Array.isArray(requiredPerms)
+        ? requiredPerms.includes(PermissionFlagsBits.Administrator)
+        : requiredPerms === PermissionFlagsBits.Administrator;
+
+      if (!hasAccess && !isAdminOnly) {
+        const config = await GuildConfig.findOne({ guildId: interaction.guild.id }).catch(() => null);
+        if (config?.modRoleId && interaction.member?.roles?.cache?.has(config.modRoleId)) {
+          hasAccess = true;
+        }
+      }
+
+      if (!hasAccess) {
         // Yetkisiz komut denemesini security-log kanalına kaydet
         const securityEmbed = new EmbedBuilder()
           .setTitle('🚫 Yetkisiz Komut Denemesi')
