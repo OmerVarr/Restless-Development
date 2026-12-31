@@ -1,11 +1,12 @@
-const { SlashCommandBuilder, PermissionFlagsBits, ChannelType, PermissionsBitField } = require('discord.js');
+const { SlashCommandBuilder, PermissionFlagsBits, ChannelType, PermissionsBitField, EmbedBuilder } = require('discord.js');
 const GuildConfig = require('../../models/GuildConfig');
+const { LOG_CHANNELS } = require('../../utils/logger');
 
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('log-kanalları-kur')
-    .setDescription('Log kategorisi ve kanallarını otomatik olarak oluşturur.')
-    .setDescriptionLocalization('en-US', 'Automatically sets up log category and channels.')
+    .setDescription('Yetkililere özel log kategorisi ve 9 ayrı log kanalını otomatik oluşturur.')
+    .setDescriptionLocalization('en-US', 'Automatically sets up a staff-only log category and all log channels.')
     .addRoleOption(option =>
       option.setName('rol')
         .setNameLocalization('en-US', 'role')
@@ -15,9 +16,12 @@ module.exports = {
     .addChannelOption(option =>
       option.setName('giris-cikis-kanali')
         .setNameLocalization('en-US', 'welcome-channel')
-        .setDescription('Giriş-Çıkış (Hoş geldin) mesajlarının gönderileceği kanal.')
-        .setDescriptionLocalization('en-US', 'The channel where welcome/goodbye messages will be sent.'))
-    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
+        .setDescription('İsteğe bağlı: Herkese açık karşılama/veda kanalı.')
+        .setDescriptionLocalization('en-US', 'Optional: Public welcome/goodbye channel.')
+        .addChannelTypes(ChannelType.GuildText))
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
+    .setDMPermission(false),
+  requiredPermissions: [PermissionFlagsBits.Administrator],
   async execute(interaction) {
     await interaction.deferReply({ ephemeral: true });
 
@@ -25,77 +29,101 @@ module.exports = {
     const welcomeChannelInput = interaction.options.getChannel('giris-cikis-kanali');
     const guild = interaction.guild;
 
+    const botMember = guild.members.me;
+    if (!botMember.permissions.has(PermissionsBitField.Flags.ManageChannels)) {
+      return interaction.editReply({
+        content: '❌ Botun log kanallarını oluşturabilmesi için `Manage Channels` (Kanalları Yönet) yetkisine ihtiyacı var.',
+      });
+    }
+
     try {
-      // 1. Create Category with permissions restricting to the specified role & bot
-      const category = await guild.channels.create({
-        name: 'Restless Logs',
-        type: ChannelType.GuildCategory,
-        permissionOverwrites: [
-          {
-            id: guild.roles.everyone.id,
-            deny: [PermissionsBitField.Flags.ViewChannel],
-          },
-          {
-            id: role.id,
-            allow: [PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.ReadMessageHistory],
-          },
-          {
-            id: interaction.client.user.id,
-            allow: [PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.SendMessages, PermissionsBitField.Flags.EmbedLinks],
-          }
-        ]
-      });
-
-      // 2. Create Message Log Channel inside the Category
-      const logChannel = await guild.channels.create({
-        name: 'mesaj-log',
-        type: ChannelType.GuildText,
-        parent: category.id
-      });
-
-      // 3. Setup Welcome/Goodbye Channel
-      let welcomeChannelId = null;
-      if (welcomeChannelInput) {
-        welcomeChannelId = welcomeChannelInput.id;
-      } else {
-        // Create a default welcome channel in the guild (publicly viewable by everyone)
-        const createdWelcome = await guild.channels.create({
-          name: 'giriş-çıkış',
-          type: ChannelType.GuildText,
-          permissionOverwrites: [
-            {
-              id: guild.roles.everyone.id,
-              allow: [PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.ReadMessageHistory],
-              deny: [PermissionsBitField.Flags.SendMessages]
-            }
-          ]
-        });
-        welcomeChannelId = createdWelcome.id;
+      // Eski kurulum varsa kullanıcıyı uyar
+      const existing = await GuildConfig.findOne({ guildId: guild.id });
+      if (existing?.logCategoryId) {
+        const oldCat = guild.channels.cache.get(existing.logCategoryId);
+        if (oldCat) {
+          return interaction.editReply({
+            content: '⚠️ Bu sunucuda zaten kurulu bir log kategorisi var. Yeniden kurmak için önce `/log-kanalları-kaldır` komutunu kullanın.',
+          });
+        }
       }
 
-      // Save config to DB
+      // 1. Sadece yetkili rol & botun görebileceği kategori
+      const permissionOverwrites = [
+        {
+          id: guild.roles.everyone.id,
+          deny: [PermissionsBitField.Flags.ViewChannel],
+        },
+        {
+          id: role.id,
+          allow: [PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.ReadMessageHistory],
+          deny: [PermissionsBitField.Flags.SendMessages],
+        },
+        {
+          id: interaction.client.user.id,
+          allow: [
+            PermissionsBitField.Flags.ViewChannel,
+            PermissionsBitField.Flags.SendMessages,
+            PermissionsBitField.Flags.EmbedLinks,
+            PermissionsBitField.Flags.ReadMessageHistory,
+            PermissionsBitField.Flags.ManageChannels,
+          ],
+        },
+      ];
+
+      const category = await guild.channels.create({
+        name: 'Sunucu Logları',
+        type: ChannelType.GuildCategory,
+        permissionOverwrites,
+      });
+
+      // 2. 9 ayrı log kanalını kategori altında oluştur (izinleri kategoriden devralır)
+      const createdLogs = {};
+      const channelLines = [];
+
+      for (const item of LOG_CHANNELS) {
+        const ch = await guild.channels.create({
+          name: item.name,
+          type: ChannelType.GuildText,
+          parent: category.id,
+        });
+        createdLogs[item.key] = ch.id;
+        channelLines.push(`• ${ch}`);
+      }
+
+      // 3. Veritabanına kaydet
       await GuildConfig.findOneAndUpdate(
         { guildId: guild.id },
         {
           logCategoryId: category.id,
-          logChannelId: logChannel.id,
+          logChannelId: createdLogs.mesajLog,
           logRoleId: role.id,
-          welcomeChannelId: welcomeChannelId
+          welcomeChannelId: welcomeChannelInput ? welcomeChannelInput.id : null,
+          logs: createdLogs,
         },
         { upsert: true, new: true }
       );
 
-      await interaction.editReply({
-        content: `✅ Log sistemi başarıyla kuruldu!\n` +
-          `• Kategori: **${category.name}**\n` +
-          `• Mesaj Log Kanalı: ${logChannel}\n` +
-          `• Yetkili Rol: ${role}\n` +
-          `• Giriş-Çıkış Kanalı: <#${welcomeChannelId}>`
-      });
+      const embed = new EmbedBuilder()
+        .setTitle('✅ Log Sistemi Başarıyla Kuruldu')
+        .setColor(0x2ECC71)
+        .addFields(
+          { name: '📁 Kategori', value: `**${category.name}**`, inline: true },
+          { name: '🛡️ Yetkili Rol', value: `${role}`, inline: true },
+          {
+            name: '👋 Herkese Açık Karşılama Kanalı',
+            value: welcomeChannelInput ? `${welcomeChannelInput}` : '*Ayarlanmadı (giriş/çıkış yalnızca yetkililere özel)*',
+            inline: false,
+          },
+          { name: `📋 Oluşturulan Kanallar (${LOG_CHANNELS.length})`, value: channelLines.join('\n') }
+        )
+        .setFooter({ text: 'Log kanallarını kaldırmak için: /log-kanalları-kaldır' })
+        .setTimestamp();
 
+      await interaction.editReply({ embeds: [embed] });
     } catch (error) {
       console.error('Log Setup Error:', error);
       await interaction.editReply({ content: '❌ Log kanalları oluşturulurken bir hata oluştu!' });
     }
-  }
+  },
 };

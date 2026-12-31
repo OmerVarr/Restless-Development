@@ -5,6 +5,6 @@ module.exports = {
   once: true,
   execute(client) {
     console.log(`Ready! Logged in as ${client.user.tag}`);
-    client.user.setActivity('Restless Development', { type: ActivityType.Watching });
+    client.user.setActivity('Sunucu Moderasyonu', { type: ActivityType.Watching });
   },
 };

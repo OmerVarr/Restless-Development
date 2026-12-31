@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder } = require('discord.js');
+const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, ChannelType } = require('discord.js');
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -10,6 +10,7 @@ module.exports = {
         .setNameLocalization('en-US', 'channel')
         .setDescription('Duyurunun gönderileceği kanal.')
         .setDescriptionLocalization('en-US', 'The channel to send the announcement to.')
+        .addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
         .setRequired(true))
     .addStringOption(option => 
       option.setName('mesaj')
@@ -27,7 +28,9 @@ module.exports = {
         .setNameLocalization('en-US', 'color')
         .setDescription('Embed rengi (Hex Kodu, örn: #FF5733).')
         .setDescriptionLocalization('en-US', 'Embed color (Hex code, e.g.: #FF5733)'))
-    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
+    .setDMPermission(false),
+  requiredPermissions: [PermissionFlagsBits.Administrator],
   async execute(interaction) {
     const channel = interaction.options.getChannel('kanal');
     const message = interaction.options.getString('mesaj').replace(/\\n/g, '\n');

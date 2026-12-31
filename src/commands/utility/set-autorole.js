@@ -12,7 +12,9 @@ module.exports = {
         .setDescription('Yeni üyelere otomatik verilecek rol. Kaldırmak için boş bırakın.')
         .setDescriptionLocalization('en-US', 'Role to auto-assign. Leave empty to remove.')
         .setRequired(false))
-    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
+    .setDMPermission(false),
+  requiredPermissions: [PermissionFlagsBits.Administrator],
 
   async execute(interaction) {
     const role = interaction.options.getRole('rol');

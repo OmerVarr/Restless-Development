@@ -5,7 +5,7 @@ const PORT = process.env.PORT || 3000;
 
 // Web server for status check (essential for platforms like Render)
 app.get('/', (req, res) => {
-    res.send('Restless Development Bot is online!');
+    res.send('Moderation Bot is online!');
 });
 
 app.listen(PORT, () => {
@@ -24,7 +24,8 @@ const client = new Client({
     GatewayIntentBits.GuildMembers,
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
-    GatewayIntentBits.GuildModeration
+    GatewayIntentBits.GuildModeration,
+    GatewayIntentBits.GuildVoiceStates
   ]
 });
 
@@ -38,7 +39,7 @@ if (process.env.MONGODB_URI) {
       console.error('MongoDB connection error:', err);
     });
 } else {
-  console.log('No MONGODB_URI found. Continuing without MongoDB (some DB-reliant features like warn logs may fail).');
+  console.log('No MONGODB_URI found. Continuing without MongoDB (some DB-reliant features like logs and auto-role may fail).');
 }
 
 // Load Commands recursively
