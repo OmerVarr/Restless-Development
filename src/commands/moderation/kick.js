@@ -17,7 +17,6 @@ module.exports = {
         .setNameLocalization('en-US', 'reason')
         .setDescription('Atılma sebebi.')
         .setDescriptionLocalization('en-US', 'The reason for kicking.'))
-    .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.KickMembers],
   async execute(interaction) {

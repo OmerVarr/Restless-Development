@@ -5,7 +5,6 @@ module.exports = {
     .setName('ping')
     .setDescription('Botun gecikme süresini ve aktiflik durumunu ölçer.')
     .setDescriptionLocalization('en-US', 'Measures the latency and status of the bot.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.ManageMessages],
   async execute(interaction) {

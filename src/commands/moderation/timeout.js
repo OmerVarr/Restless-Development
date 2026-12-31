@@ -34,7 +34,6 @@ module.exports = {
         .setNameLocalization('en-US', 'reason')
         .setDescription('İşlem sebebi.')
         .setDescriptionLocalization('en-US', 'Reason for the timeout.'))
-    .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.ModerateMembers],
   async execute(interaction) {

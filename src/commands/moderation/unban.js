@@ -17,7 +17,6 @@ module.exports = {
         .setNameLocalization('en-US', 'reason')
         .setDescription('Yasak kaldırma sebebi.')
         .setDescriptionLocalization('en-US', 'The reason for unbanning.'))
-    .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.BanMembers],
   async execute(interaction) {

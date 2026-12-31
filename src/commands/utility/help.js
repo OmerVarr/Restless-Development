@@ -5,7 +5,6 @@ module.exports = {
     .setName('help')
     .setDescription('Tüm kullanılabilir moderasyon ve yönetim komutlarını listeler.')
     .setDescriptionLocalization('en-US', 'Lists all available moderation and management commands.')
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.ManageMessages],
   async execute(interaction) {

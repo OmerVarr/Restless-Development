@@ -12,7 +12,6 @@ module.exports = {
         .setDescriptionLocalization('en-US', 'Page number to display.')
         .setMinValue(1)
         .setRequired(false))
-    .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.BanMembers],
   async execute(interaction) {

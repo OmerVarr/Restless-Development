@@ -14,7 +14,6 @@ module.exports = {
         .setMinValue(1)
         .setMaxValue(100)
         .setRequired(true))
-    .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.ManageMessages],
   async execute(interaction) {
