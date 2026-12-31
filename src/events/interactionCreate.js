@@ -40,7 +40,11 @@ module.exports = {
 
       if (!hasAccess && !isAdminOnly) {
         const config = await GuildConfig.findOne({ guildId: interaction.guild.id }).catch(() => null);
-        if (config?.modRoleId && interaction.member?.roles?.cache?.has(config.modRoleId)) {
+        const allowedRoles = config?.modRoleIds || [];
+        if (config?.modRoleId && !allowedRoles.includes(config.modRoleId)) {
+          allowedRoles.push(config.modRoleId);
+        }
+        if (allowedRoles.some(roleId => interaction.member?.roles?.cache?.has(roleId))) {
           hasAccess = true;
         }
       }

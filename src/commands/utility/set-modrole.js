@@ -1,57 +1,105 @@
-const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder } = require('discord.js');
 const GuildConfig = require('../../models/GuildConfig');
 
 module.exports = {
   data: new SlashCommandBuilder()
-    .setName('yetkili-rol')
-    .setDescription('Moderasyon komutlarını kullanabilecek özel yetkili rolünü ayarlar veya kaldırır.')
-    .setDescriptionLocalization('en-US', 'Sets or removes the custom moderator role allowed to use moderation commands.')
-    .addRoleOption(option =>
-      option.setName('rol')
-        .setNameLocalization('en-US', 'role')
-        .setDescription('Yetki verilecek rol. Kaldırmak için boş bırakın.')
-        .setDescriptionLocalization('en-US', 'Role to grant bot access. Leave empty to remove.')
-        .setRequired(false))
+    .setName('rol-yetki')
+    .setDescription('Botun moderasyon komutlarını kullanabilecek rolleri yönetir.')
+    .setDescriptionLocalization('en-US', 'Manages roles allowed to use moderation commands.')
+    .addSubcommand(sub =>
+      sub.setName('ekle')
+        .setNameLocalization('en-US', 'add')
+        .setDescription('Bir role bot komutlarını kullanma yetkisi verir.')
+        .setDescriptionLocalization('en-US', 'Grants bot command access to a role.')
+        .addRoleOption(opt =>
+          opt.setName('rol')
+            .setNameLocalization('en-US', 'role')
+            .setDescription('Yetki verilecek rol.')
+            .setDescriptionLocalization('en-US', 'The role to grant access.')
+            .setRequired(true)))
+    .addSubcommand(sub =>
+      sub.setName('kaldır')
+        .setNameLocalization('en-US', 'remove')
+        .setDescription('Bir rolden bot komutlarını kullanma yetkisini alır.')
+        .setDescriptionLocalization('en-US', 'Revokes bot command access from a role.')
+        .addRoleOption(opt =>
+          opt.setName('rol')
+            .setNameLocalization('en-US', 'role')
+            .setDescription('Yetkisi alınacak rol.')
+            .setDescriptionLocalization('en-US', 'The role to revoke access from.')
+            .setRequired(true)))
+    .addSubcommand(sub =>
+      sub.setName('liste')
+        .setNameLocalization('en-US', 'list')
+        .setDescription('Yetkili rolleri listeler.')
+        .setDescriptionLocalization('en-US', 'Lists authorized roles.'))
     .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .setDMPermission(false),
   requiredPermissions: [PermissionFlagsBits.Administrator],
   async execute(interaction) {
-    const role = interaction.options.getRole('rol');
+    const sub = interaction.options.getSubcommand();
+    const guildId = interaction.guild.id;
 
     try {
-      if (!role) {
+      if (sub === 'ekle') {
+        const role = interaction.options.getRole('rol');
+        if (role.id === guildId) {
+          return interaction.reply({
+            content: '❌ `@everyone` rolüne bot yetkisi veremezsiniz.',
+            ephemeral: true,
+          });
+        }
+
         await GuildConfig.findOneAndUpdate(
-          { guildId: interaction.guild.id },
-          { modRoleId: null },
+          { guildId },
+          { $addToSet: { modRoleIds: role.id } },
           { upsert: true, new: true }
         );
+
         return interaction.reply({
-          content: '✅ Özel yetkili rolü kaldırıldı. Komutlar artık yalnızca standart Discord yetkilerine göre çalışacak.',
+          content: `✅ ${role} rolüne moderasyon komutlarını kullanma yetkisi **verildi**.`,
           ephemeral: true,
         });
       }
 
-      if (role.id === interaction.guild.id) {
+      if (sub === 'kaldır') {
+        const role = interaction.options.getRole('rol');
+
+        await GuildConfig.findOneAndUpdate(
+          { guildId },
+          { $pull: { modRoleIds: role.id }, ...(role.id ? {} : {}) },
+          { new: true }
+        );
+
         return interaction.reply({
-          content: '❌ `@everyone` rolünü yetkili rol olarak ayarlayamazsınız.',
+          content: `✅ ${role} rolünün moderasyon komutlarını kullanma yetkisi **kaldırıldı**.`,
           ephemeral: true,
         });
       }
 
-      await GuildConfig.findOneAndUpdate(
-        { guildId: interaction.guild.id },
-        { modRoleId: role.id },
-        { upsert: true, new: true }
-      );
+      if (sub === 'liste') {
+        const config = await GuildConfig.findOne({ guildId });
+        const roleIds = config?.modRoleIds || [];
 
-      await interaction.reply({
-        content: `✅ Özel yetkili rolü ${role} olarak ayarlandı.\nBu role sahip üyeler moderasyon komutlarını (\`/ban\`, \`/kick\`, \`/timeout\`, \`/clear\`, \`/ban-list\`, \`/unban\`, \`/ping\`, \`/help\`) kullanabilir.`,
-        ephemeral: true,
-      });
+        if (roleIds.length === 0) {
+          return interaction.reply({
+            content: 'ℹ️ Şu anda eklenmiş özel bir yetkili rolü yok. Komutlar yalnızca standart Discord izinlerine göre çalışıyor.',
+            ephemeral: true,
+          });
+        }
+
+        const embed = new EmbedBuilder()
+          .setTitle('🛡️ Yetkili Roller')
+          .setDescription(roleIds.map((id, i) => `**${i + 1}.** <@&${id}> (\`${id}\`)`).join('\n'))
+          .setColor(0x3498DB)
+          .setTimestamp();
+
+        return interaction.reply({ embeds: [embed], ephemeral: true });
+      }
     } catch (error) {
-      console.error('set-modrole error:', error);
+      console.error('rol-yetki error:', error);
       await interaction.reply({
-        content: '❌ Yetkili rol ayarlanırken bir hata oluştu.',
+        content: '❌ Rol yetkisi güncellenirken bir hata oluştu.',
         ephemeral: true,
       });
     }

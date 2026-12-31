@@ -31,7 +31,7 @@ module.exports = {
             '`/log-kanalları-kur` — Yetkililere özel log kategorisini ve 9 log kanalını kurar. *(Yönetici)*',
             '`/log-kanalları-kaldır` — Kurulu log kategorisini ve tüm log kanallarını kaldırır. *(Yönetici)*',
             '`/set-autorole` — Yeni üyelere otomatik verilecek rolü ayarlar. *(Yönetici)*',
-            '`/yetkili-rol` — Moderasyon komutlarını kullanabilecek özel rolü ayarlar/kaldırır. *(Yönetici)*',
+            '`/rol-yetki ekle|kaldır|liste` — Moderasyon komutlarını kullanabilecek rolleri yönetir. *(Yönetici)*',
             '`/duyuru` — Belirtilen kanala duyuru veya embed gönderir. *(Yönetici)*',
           ].join('\n'),
         },

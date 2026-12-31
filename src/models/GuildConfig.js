@@ -8,6 +8,7 @@ const GuildConfigSchema = new mongoose.Schema({
   logRoleId: { type: String, default: null },
   autoRoleId: { type: String, default: null },
   modRoleId: { type: String, default: null },
+  modRoleIds: { type: [String], default: [] },
   logs: {
     komutLog: { type: String, default: null },
     securityLog: { type: String, default: null },
