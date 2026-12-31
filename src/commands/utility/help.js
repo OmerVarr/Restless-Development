@@ -21,6 +21,7 @@ module.exports = {
             '`/unban` — ID ile bir kullanıcının yasağını kaldırır. *(Üyeleri Yasakla)*',
             '`/ban-list` — Yasaklı kullanıcıları listeler. *(Üyeleri Yasakla)*',
             '`/kick` — Bir kullanıcıyı sunucudan atar. *(Üyeleri At)*',
+            '`/timeout` — Kullanıcıya zaman aşımı uygular veya kaldırır. *(Üyelere Zaman Aşımı Uygula)*',
             '`/clear` — Belirtilen miktarda mesajı siler (1-100). *(Mesajları Yönet)*',
           ].join('\n'),
         },
