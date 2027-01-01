@@ -77,6 +77,19 @@ if (fs.existsSync(eventsPath)) {
   }
 }
 
+// Global crash protection for transient Discord/DB/network errors
+process.on('unhandledRejection', (reason) => {
+  console.error('[PROCESS] Unhandled Rejection:', reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('[PROCESS] Uncaught Exception:', err);
+});
+
+client.on('error', (err) => {
+  console.error('[DISCORD] Client error:', err);
+});
+
 // Login
 if (process.env.DISCORD_TOKEN) {
   client.login(process.env.DISCORD_TOKEN)
